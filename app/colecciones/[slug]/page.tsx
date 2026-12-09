@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { AccesoAccesorios } from "@/components/colecciones/AccesoAccesorios";
 import { CollectionsExplorer } from "@/components/colecciones/CollectionsExplorer";
 import { getColeccion, getColecciones } from "@/lib/content";
 
@@ -27,5 +28,10 @@ export async function generateMetadata({ params }: PageProps<"/colecciones/[slug
 export default async function ColeccionPage({ params }: PageProps<"/colecciones/[slug]">) {
   const { slug } = await params;
   if (!getColeccion(slug)) notFound();
-  return <CollectionsExplorer colecciones={getColecciones()} inicial={slug} />;
+  return (
+    <>
+      <CollectionsExplorer colecciones={getColecciones()} inicial={slug} />
+      <AccesoAccesorios />
+    </>
+  );
 }

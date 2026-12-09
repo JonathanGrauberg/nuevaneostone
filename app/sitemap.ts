@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: u("/"), priority: 1 },
     { url: u("/colecciones"), priority: 0.9 },
     ...getColecciones().map((c) => ({ url: u(`/colecciones/${c.slug}`), priority: 0.8 })),
+    { url: u("/colecciones/accesorios"), priority: 0.7 },
     { url: u("/showrooms"), priority: 0.9 },
     ...getShowrooms().map((s) => ({ url: u(`/showrooms/${s.slug}`), priority: 0.8 })),
     { url: u("/experiencia-vr"), priority: 0.8 },
