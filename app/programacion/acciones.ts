@@ -17,6 +17,7 @@ export async function salir() {
   redirect("/programacion");
 }
 
+const sinAlmacenamiento = { error: "No se pudo guardar: el almacenamiento no responde. No se cambió nada." };
 const sinPermiso = { error: "Tu usuario no tiene permiso para hacer cambios." };
 
 export async function cambiarFecha(_: Estado, form: FormData): Promise<Estado> {
@@ -26,7 +27,11 @@ export async function cambiarFecha(_: Estado, form: FormData): Promise<Estado> {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return { error: "Elegí una fecha." };
   // La programación es por semana: la fecha tiene que ser un lunes
   if (new Date(`${fecha}T12:00:00`).getDay() !== 1) return { error: "La fecha tiene que ser un lunes." };
-  await guardarFecha(fecha, sesion.usuario);
+  try {
+    await guardarFecha(fecha, sesion.usuario);
+  } catch {
+    return sinAlmacenamiento;
+  }
   revalidatePath("/programacion");
   return { ok: "Fecha actualizada." };
 }
@@ -40,7 +45,11 @@ export async function guardarSucursal(_: Estado, form: FormData): Promise<Estado
   if (!/^[\w.-]{3,40}$/.test(usuario)) return { error: "El usuario debe tener entre 3 y 40 letras, números, puntos o guiones, sin espacios." };
   if (clave.length < 6) return { error: "La contraseña debe tener al menos 6 caracteres." };
   const existia = usuario.toLowerCase() in (await leerCuentas());
-  await guardarCuenta(usuario, nombre, clave);
+  try {
+    await guardarCuenta(usuario, nombre, clave);
+  } catch {
+    return sinAlmacenamiento;
+  }
   revalidatePath("/programacion");
   return { ok: existia ? `Contraseña de ${usuario} actualizada.` : `Sucursal ${usuario} dada de alta.` };
 }

@@ -1,8 +1,8 @@
 import "server-only";
 import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
-import { del, list, put } from "@vercel/blob";
 import { cookies } from "next/headers";
 import { z } from "zod";
+import { escribirJson, leerJson, leerJsonFresco } from "./blobJson";
 
 /**
  * /programacion: semana de fabricación de los pedidos, para distribuidores.
@@ -56,21 +56,6 @@ const iguales = (a: string, b: string) => {
   return timingSafeEqual(x, y);
 };
 
-async function leerJson(prefijo: string) {
-  if (!process.env.BLOB_READ_WRITE_TOKEN) return null;
-  const { blobs } = await list({ prefix: prefijo });
-  const ultimo = blobs.sort((a, b) => +b.uploadedAt - +a.uploadedAt)[0];
-  if (!ultimo) return null;
-  return fetch(ultimo.url, { cache: "no-store" }).then((r) => r.json());
-}
-
-async function escribirJson(prefijo: string, datos: unknown) {
-  const { blobs } = await list({ prefix: prefijo });
-  // Archivo nuevo en cada guardado (sufijo al azar, imposible de adivinar) y se borran los anteriores
-  await put(`${prefijo}.json`, JSON.stringify(datos), { access: "public", addRandomSuffix: true, contentType: "application/json" });
-  if (blobs.length) await del(blobs.map((b) => b.url));
-}
-
 /** Cuentas iniciales desde la variable de entorno. Sal fija por usuario, para que no cambie entre pedidos. */
 function clavesIniciales() {
   return z.record(z.string(), z.object({ clave: z.string().min(1), nombre: z.string().default("") })).parse(JSON.parse(process.env.PROGRAMACION_CUENTAS ?? ""));
@@ -97,6 +82,12 @@ export async function leerCuentas(): Promise<Cuentas> {
   } catch {}
   return cuentasIniciales();
 }
+
+/**
+ * Para modificar y volver a guardar. Si Blob no responde tira error, en vez de partir de las
+ * cuentas iniciales: guardarlas pisaría las altas, bajas y contraseñas cambiadas desde la página.
+ */
+const cuentasParaEditar = async () => ((await leerJsonFresco(P_CUENTAS)) as Cuentas | null) ?? cuentasIniciales();
 
 export const hayCuentas = async () => Object.keys(await leerCuentas()).length > 0;
 
@@ -135,7 +126,7 @@ export async function cerrarSesion() {
 /** Alta o cambio de contraseña (si el usuario ya existe, se reemplaza su clave y nombre). */
 export async function guardarCuenta(usuarioIngresado: string, nombre: string, clave: string) {
   const usuario = normalizar(usuarioIngresado);
-  const cuentas = await leerCuentas();
+  const cuentas = await cuentasParaEditar();
   const sal = randomBytes(16).toString("hex");
   cuentas[usuario] = { nombre: nombre.trim() || cuentas[usuario]?.nombre || "", sal, hash: cifrar(clave, sal), cifrada: encriptar(clave) };
   await escribirJson(P_CUENTAS, cuentas);
@@ -143,7 +134,7 @@ export async function guardarCuenta(usuarioIngresado: string, nombre: string, cl
 }
 
 export async function borrarCuenta(usuario: string) {
-  const cuentas = await leerCuentas();
+  const cuentas = await cuentasParaEditar();
   delete cuentas[usuario];
   await escribirJson(P_CUENTAS, cuentas);
 }
@@ -151,7 +142,7 @@ export async function borrarCuenta(usuario: string) {
 /** Fecha guardada (AAAA-MM-DD) o null si todavía no se cargó ninguna. */
 export async function leerFecha(): Promise<string | null> {
   try {
-    const datos = await leerJson(P_FECHA);
+    const datos = (await leerJson(P_FECHA)) as { fecha?: unknown } | null;
     return typeof datos?.fecha === "string" ? datos.fecha : null;
   } catch {
     return null;
