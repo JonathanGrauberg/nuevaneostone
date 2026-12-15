@@ -438,11 +438,10 @@ export const showrooms: ShowroomInput[] = [
     telefonos: [{ texto: "3487 64-0240", numero: "+543487640240" }],
     horarios: [{ dias: "lun-vie", tramos: ["8:00-19:00"] }],
     staff: [
-      // TODO: confirmar el puesto de cada uno
-      { nombre: "Eliseo Gelhorn", foto: asset("zarate/eliseo.jpg") },
-      { nombre: "Natalia Clepacek", foto: asset("zarate/natalia.jpg") },
-      { nombre: "Silvina Sobesky", foto: asset("zarate/silvina.jpg") },
-      { nombre: "Yanina Castelli", foto: asset("zarate/yanina.jpg") },
+      { nombre: "Eliseo Gelhorn", rol: "Socio Gerente", foto: asset("zarate/eliseo.jpg") },
+      { nombre: "Silvina Sobesky", rol: "Socia Gerente", foto: asset("zarate/silvina.jpg") },
+      { nombre: "Natalia Clepacek", rol: "Diseño y Ventas", foto: asset("zarate/natalia.jpg") },
+      { nombre: "Yanina Castelli", rol: "Diseño y Ventas", foto: asset("zarate/yanina.jpg") },
     ],
     frente: "/images/showrooms/frentes/zarate.jpg",
     galeria: ["1", "2", "3", "4", "5"].map((n) => asset(`zarate/${n}.jpg`)),
