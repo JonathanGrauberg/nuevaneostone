@@ -8,7 +8,7 @@ import type { ShowroomInput } from "@/lib/schemas";
  *   el buscador, el sitemap y en /showrooms/<slug>.
  * - Sacar uno: estado: "cerrado" → deja de listarse y su URL redirige a /showrooms.
  * - "proximamente": se lista con esa etiqueta.
- * - horarios: dias = "lun-vie" | "lun-sab" | "lun-dom" | "sab" | "dom"; tramos "HH:MM-HH:MM".
+ * - horarios: dias = "lun-vie" | "lun-sab" | "lun-dom" | "sab" | "dom"; tramos "HH:MM-HH:MM" ([] = "Con cita previa").
  * - geo: coordenadas para "showroom más cercano". Las marcadas "aprox." son el centro de la ciudad.
  */
 const galeria = (carpeta: string, archivos: string[]) => archivos.map((a) => wp(`${carpeta}/${a}.jpg`));
@@ -202,8 +202,8 @@ export const showrooms: ShowroomInput[] = [
     telefonos: [{ texto: "2983 41-5252", numero: "+542983415252" }],
     email: "sbspronoiasa@gmail.com",
     horarios: [
-      { dias: "lun-vie", tramos: ["9:00-13:00", "16:00-19:00"] },
-      { dias: "sab", tramos: ["8:30-12:30"] },
+      { dias: "lun-vie", tramos: ["9:30-13:00", "16:00-19:00"] },
+      { dias: "sab", tramos: [] },
     ],
     staff: [
       { nombre: "Leonel B.", rol: "Equipo Comercial", foto: asset("leonel-b.jpg") },
@@ -437,9 +437,15 @@ export const showrooms: ShowroomInput[] = [
     geo: { lat: -34.0981, lng: -59.0286 }, // aprox.
     telefonos: [{ texto: "3487 64-0240", numero: "+543487640240" }],
     horarios: [{ dias: "lun-vie", tramos: ["8:00-19:00"] }],
-    staff: [],
+    staff: [
+      // TODO: confirmar el puesto de cada uno
+      { nombre: "Eliseo Gelhorn", foto: asset("zarate/eliseo.jpg") },
+      { nombre: "Natalia Clepacek", foto: asset("zarate/natalia.jpg") },
+      { nombre: "Silvina Sobesky", foto: asset("zarate/silvina.jpg") },
+      { nombre: "Yanina Castelli", foto: asset("zarate/yanina.jpg") },
+    ],
     frente: "/images/showrooms/frentes/zarate.jpg",
-    galeria: [],
+    galeria: ["1", "2", "3", "4", "5"].map((n) => asset(`zarate/${n}.jpg`)),
   },
   {
     slug: "san-nicolas",

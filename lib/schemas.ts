@@ -65,11 +65,11 @@ export const showroomSchema = z.object({
   horarios: z.array(
     z.object({
       dias: z.enum(dias),
-      /** Tramos "HH:MM-HH:MM", ej. ["9:00-13:00", "16:00-20:00"] */
-      tramos: z.array(z.string().regex(/^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/)).min(1),
+      /** Tramos "HH:MM-HH:MM", ej. ["9:00-13:00", "16:00-20:00"]. Vacío [] = "Con cita previa". */
+      tramos: z.array(z.string().regex(/^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/)),
     }),
   ),
-  staff: z.array(z.object({ nombre: z.string(), rol: z.string(), foto: imagen.optional() })),
+  staff: z.array(z.object({ nombre: z.string(), rol: z.string().optional(), foto: imagen.optional() })),
   /** Sin frente ni galería se muestran placeholders de "Imagen próximamente". */
   frente: imagen.optional(),
   /** Encuadre del frente en las tarjetas (object-position CSS, ej. "20% 50%"), si el centro corta el cartel. */

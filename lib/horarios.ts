@@ -20,6 +20,7 @@ const diasIncluidos: Record<Horario["dias"], number[]> = {
 };
 
 export function formatearHorario(h: Horario) {
+  if (h.tramos.length === 0) return { dias: etiquetaDias[h.dias], horas: "Con cita previa" };
   return { dias: etiquetaDias[h.dias], horas: h.tramos.map((t) => t.replace("-", " – ")).join(" y ") };
 }
 
