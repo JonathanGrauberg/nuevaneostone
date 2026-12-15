@@ -1,10 +1,11 @@
 import Image from "next/image";
-import { Inter_Tight } from "next/font/google";
+import localFont from "next/font/local";
 import type { Promo } from "@/lib/promoSchema";
 import { wp } from "@/lib/img";
 import { MedioPago } from "./MediosPago";
 
-const inter = Inter_Tight({ subsets: ["latin"], weight: ["400", "500"] });
+// Inter Tight (licencia OFL) guardada en el proyecto: bajarla de Google en cada build hacía fallar la publicación.
+const inter = localFont({ src: "./fuentes/inter-tight-latin.woff2", weight: "400 500" });
 
 export type PromoContenido = Omit<Promo, "id" | "activa" | "videoCelular">;
 
