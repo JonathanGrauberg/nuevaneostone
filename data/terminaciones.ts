@@ -38,7 +38,7 @@ export const terminaciones: TerminacionInput[] = [
   { id: "camelia", nombre: "Camellia", material: "melamina", lineas: ["cocina"], imagen: wp("2025/07/CAMELLIA_1200x1200-1-1024x1024.jpg") },
   { id: "caju", nombre: "Cajú", material: "melamina", lineas: [...ambas], imagen: wp("2025/05/mel-caju-1200wx1200h-1024x1024.jpg") },
   { id: "scotch", nombre: "Scotch", material: "melamina", lineas: ["cocina"], imagen: wp("2025/07/SCOTCH_1200x1200-2-1024x1024.jpg") },
-  { id: "petiribi", nombre: "Petiribí", material: "melamina", lineas: [...ambas], imagen: wp("2025/10/PETIRIBI.jpg") },
+  { id: "petiribi", nombre: "Petiribí", material: "melamina", lineas: [...ambas], imagen: "/images/terminaciones/petiribi.jpg" },
   { id: "olmo-finlandes", nombre: "Olmo Finlandés", material: "melamina", lineas: [...ambas], imagen: wp("2025/05/mel-olmo-finlandes-1200wx1200h-1024x1024.jpg") },
   { id: "nogal-terracota", nombre: "Nogal Terracota", material: "melamina", lineas: [...ambas], imagen: wp("2025/05/nogal-terracota-3.3-1024x1024.jpg") },
   { id: "roble-trufa", nombre: "Roble Davos", material: "melamina", lineas: [...ambas], imagen: wp("2025/05/roble-davos-marron-trufa-6.2-1024x1024.jpg") },
